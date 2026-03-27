@@ -26,7 +26,40 @@
             padding-bottom: 40px;
         }
         
-        /* Заголовок */
+        /* Навигация */
+        .nav-tabs {
+            display: flex;
+            gap: 0;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #E5E5E5;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            color: #666;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        .nav-tab.active {
+            color: #1A1A1A;
+            border-bottom: 2px solid #1A1A1A;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
         .header {
             margin-bottom: 32px;
             padding-bottom: 16px;
@@ -44,7 +77,6 @@
             color: #666;
         }
         
-        /* Секция услуг */
         .services-section {
             margin-bottom: 32px;
         }
@@ -109,7 +141,6 @@
             color: #1A1A1A;
         }
         
-        /* Чекбокс */
         .checkbox-section {
             margin-bottom: 32px;
             padding: 16px 0;
@@ -132,7 +163,6 @@
             cursor: pointer;
         }
         
-        /* Форма */
         .form-section {
             margin-bottom: 24px;
         }
@@ -151,9 +181,10 @@
             color: #666;
         }
         
-        .form-group input {
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
             width: 100%;
-            height: 50px;
             padding: 0 16px;
             border: 1px solid #E5E5E5;
             border-radius: 0;
@@ -163,12 +194,30 @@
             transition: border-color 0.2s;
         }
         
-        .form-group input:focus {
+        .form-group input,
+        .form-group select {
+            height: 50px;
+        }
+        
+        .form-group textarea {
+            padding: 12px 16px;
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
             outline: none;
             border-color: #1A1A1A;
         }
         
-        /* Кнопка отправки */
+        .datetime-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
         .submit-button {
             width: 100%;
             height: 50px;
@@ -181,19 +230,32 @@
             cursor: pointer;
             transition: opacity 0.2s;
             font-family: inherit;
-            margin-bottom: 20px;
+            margin-bottom: 16px;
         }
         
         .submit-button:hover {
             opacity: 0.9;
         }
         
-        .submit-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+        .admin-button {
+            width: 100%;
+            height: 50px;
+            background-color: transparent;
+            color: #1A1A1A;
+            border: 1px solid #E5E5E5;
+            border-radius: 0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
         }
         
-        /* Футер */
+        .admin-button:hover {
+            background-color: #F8F8F8;
+            border-color: #1A1A1A;
+        }
+        
         .footer {
             margin-top: 32px;
             padding-top: 20px;
@@ -204,7 +266,6 @@
             text-align: center;
         }
         
-        /* Статус сообщение */
         .status-message {
             margin-top: 16px;
             padding: 12px;
@@ -225,6 +286,129 @@
             color: #FF0000;
         }
         
+        /* Админ-панель стили */
+        .appointment-card {
+            background-color: #F8F8F8;
+            padding: 16px;
+            margin-bottom: 12px;
+            border-left: 2px solid #1A1A1A;
+        }
+        
+        .appointment-header {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .appointment-details {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #333;
+        }
+        
+        .appointment-status {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        
+        .status-new { background-color: #E5E5E5; color: #1A1A1A; }
+        .status-confirmed { background-color: #1A1A1A; color: #FFFFFF; }
+        .status-completed { background-color: #666; color: #FFFFFF; }
+        .status-cancelled { background-color: #CCCCCC; color: #666; }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            font-size: 12px;
+            background: none;
+            border: 1px solid #E5E5E5;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        
+        .action-btn:hover {
+            border-color: #1A1A1A;
+        }
+        
+        .danger-btn {
+            color: #FF0000;
+            border-color: #FF0000;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background-color: #F8F8F8;
+            padding: 16px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: none;
+            border: 1px solid #E5E5E5;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+        }
+        
+        .filter-btn.active {
+            background-color: #1A1A1A;
+            color: #FFFFFF;
+            border-color: #1A1A1A;
+        }
+        
+        .settings-section {
+            background-color: #F8F8F8;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .password-change {
+            display: flex;
+            gap: 12px;
+            flex-direction: column;
+        }
+        
+        .password-change input {
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid #E5E5E5;
+            font-size: 14px;
+        }
+        
         @media (max-width: 480px) {
             body {
                 padding: 16px;
@@ -233,132 +417,433 @@
             .header h1 {
                 font-size: 24px;
             }
+            
+            .datetime-row {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>Косметологический кабинет</h1>
-            <p>Запись на прием</p>
+        <!-- Вкладки навигации -->
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="booking">Запись</button>
+            <button class="nav-tab" data-tab="admin">Админ-панель</button>
         </div>
         
-        <div class="services-section">
-            <div class="section-title">Выберите процедуру</div>
-            <div class="service-buttons">
-                <div class="service-item">
-                    <button class="service-button" data-service="Контурная пластика" data-price="15000">
-                        Контурная пластика
-                    </button>
-                    <div class="price-info" id="price-Контурная пластика">
-                        <div class="price-label">Стоимость процедуры:</div>
-                        <div class="price-value">15 000 ₽</div>
-                    </div>
-                </div>
-                
-                <div class="service-item">
-                    <button class="service-button" data-service="Ботулинотерапия" data-price="12000">
-                        Ботулинотерапия
-                    </button>
-                    <div class="price-info" id="price-Ботулинотерапия">
-                        <div class="price-label">Стоимость процедуры:</div>
-                        <div class="price-value">12 000 ₽</div>
-                    </div>
-                </div>
-                
-                <div class="service-item">
-                    <button class="service-button" data-service="Липолитики" data-price="8000">
-                        Липолитики
-                    </button>
-                    <div class="price-info" id="price-Липолитики">
-                        <div class="price-label">Стоимость процедуры:</div>
-                        <div class="price-value">8 000 ₽</div>
-                    </div>
-                </div>
-                
-                <div class="service-item">
-                    <button class="service-button" data-service="Уход" data-price="5000">
-                        Уход
-                    </button>
-                    <div class="price-info" id="price-Уход">
-                        <div class="price-label">Стоимость процедуры:</div>
-                        <div class="price-value">5 000 ₽</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        
-        <div class="checkbox-section">
-            <label class="checkbox-label">
-                <input type="checkbox" id="first-visit">
-                <span>Первый визит (скидка 15%)</span>
-            </label>
-        </div>
-        
-        <div class="form-section">
-            <div class="form-group">
-                <label for="name">Имя</label>
-                <input type="text" id="name" placeholder="Введите ваше имя" autocomplete="name">
+        <!-- Вкладка записи -->
+        <div class="tab-content active" id="booking-tab">
+            <div class="header">
+                <h1>Косметологический кабинет</h1>
+                <p>Запись на прием</p>
             </div>
             
-            <div class="form-group">
-                <label for="phone">Телефон</label>
-                <input type="tel" id="phone" placeholder="+7 (XXX) XXX-XX-XX" autocomplete="tel">
+            <div class="services-section">
+                <div class="section-title">Выберите процедуру</div>
+                <div class="service-buttons">
+                    <div class="service-item">
+                        <button class="service-button" data-service="Контурная пластика" data-price="15000">
+                            Контурная пластика
+                        </button>
+                        <div class="price-info" id="price-Контурная пластика">
+                            <div class="price-label">Стоимость процедуры:</div>
+                            <div class="price-value">15 000 ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-item">
+                        <button class="service-button" data-service="Ботулинотерапия" data-price="12000">
+                            Ботулинотерапия
+                        </button>
+                        <div class="price-info" id="price-Ботулинотерапия">
+                            <div class="price-label">Стоимость процедуры:</div>
+                            <div class="price-value">12 000 ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-item">
+                        <button class="service-button" data-service="Липолитики" data-price="8000">
+                            Липолитики
+                        </button>
+                        <div class="price-info" id="price-Липолитики">
+                            <div class="price-label">Стоимость процедуры:</div>
+                            <div class="price-value">8 000 ₽</div>
+                        </div>
+                    </div>
+                    
+                    <div class="service-item">
+                        <button class="service-button" data-service="Уход" data-price="5000">
+                            Уход
+                        </button>
+                        <div class="price-info" id="price-Уход">
+                            <div class="price-label">Стоимость процедуры:</div>
+                            <div class="price-value">5 000 ₽</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="checkbox-section">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="first-visit">
+                    <span>Первый визит (скидка 15%)</span>
+                </label>
+            </div>
+            
+            <div class="form-section">
+                <div class="form-group">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" placeholder="Введите ваше имя" autocomplete="name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" placeholder="+7 (XXX) XXX-XX-XX" autocomplete="tel">
+                </div>
+                
+                <div class="datetime-row">
+                    <div class="form-group">
+                        <label for="appointment_date">Желаемая дата</label>
+                        <input type="date" id="appointment_date">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="appointment_time">Желаемое время</label>
+                        <input type="time" id="appointment_time">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Примечания</label>
+                    <textarea id="notes" placeholder="Дополнительная информация, пожелания, вопросы..."></textarea>
+                </div>
+            </div>
+            
+            <button class="submit-button" id="submit-btn">Записаться</button>
+            
+            <div class="footer">
+                Нажимая "Записаться", вы подтверждаете согласие на обработку персональных данных (ФЗ-152) и ознакомление с противопоказаниями. Использование сервиса строго в легальных целях.
             </div>
         </div>
         
-        <button class="submit-button" id="submit-btn">Записаться</button>
-        
-        <div class="footer">
-            Нажимая "Записаться", вы подтверждаете согласие на обработку персональных данных (ФЗ-152) и ознакомление с противопоказаниями. Использование сервиса строго в легальных целях.
+        <!-- Вкладка админ-панели -->
+        <div class="tab-content" id="admin-tab">
+            <div class="header">
+                <h1>Админ-панель</h1>
+                <p>Управление записями</p>
+            </div>
+            
+            <!-- Блок авторизации -->
+            <div id="admin-login-block">
+                <div class="form-group">
+                    <label for="admin-password-input">Пароль администратора</label>
+                    <input type="password" id="admin-password-input" placeholder="Введите пароль">
+                </div>
+                <button class="submit-button" id="admin-login-btn">Войти</button>
+            </div>
+            
+            <!-- Блок админ-панели (скрыт до авторизации) -->
+            <div id="admin-panel" style="display: none;">
+                <!-- Статистика -->
+                <div class="stats-grid" id="stats-container"></div>
+                
+                <!-- Фильтры -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Все</button>
+                    <button class="filter-btn" data-filter="new">Новые</button>
+                    <button class="filter-btn" data-filter="confirmed">Подтвержденные</button>
+                    <button class="filter-btn" data-filter="completed">Завершенные</button>
+                    <button class="filter-btn" data-filter="cancelled">Отмененные</button>
+                </div>
+                
+                <!-- Список записей -->
+                <div id="appointments-list"></div>
+                
+                <!-- Настройки -->
+                <div class="settings-section">
+                    <div class="section-title">Смена пароля</div>
+                    <div class="password-change">
+                        <input type="password" id="new-password" placeholder="Новый пароль">
+                        <input type="password" id="confirm-password" placeholder="Подтвердите пароль">
+                        <button class="submit-button" id="change-password-btn">Сменить пароль</button>
+                    </div>
+                </div>
+                
+                <div class="footer">
+                    Админ-панель | Версия 1.0
+                </div>
+            </div>
         </div>
         
         <div class="status-message" id="status-message"></div>
     </div>
     
     <script>
+        // Данные приложения
+        let appointments = [];
+        let currentAdminPassword = "1111";
+        let isAdminAuthenticated = false;
+        let currentFilter = "all";
         let selectedService = null;
         let selectedPrice = null;
         
-        // Получение элементов
-        const serviceButtons = document.querySelectorAll('.service-button');
-        const firstVisitCheckbox = document.getElementById('first-visit');
-        const nameInput = document.getElementById('name');
-        const phoneInput = document.getElementById('phone');
-        const submitBtn = document.getElementById('submit-btn');
-        const statusMessage = document.getElementById('status-message');
+        // Загрузка данных из localStorage
+        function loadData() {
+            const savedAppointments = localStorage.getItem('appointments');
+            if (savedAppointments) {
+                appointments = JSON.parse(savedAppointments);
+            }
+            
+            const savedPassword = localStorage.getItem('adminPassword');
+            if (savedPassword) {
+                currentAdminPassword = savedPassword;
+            }
+        }
         
-        // Обработка выбора услуги
-        serviceButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const service = button.getAttribute('data-service');
-                const originalPrice = parseInt(button.getAttribute('data-price'));
-                
-                // Скрываем все ценовые блоки
-                document.querySelectorAll('.price-info').forEach(info => {
-                    info.classList.remove('active');
-                });
-                
-                // Показываем ценовой блок для выбранной услуги
-                const priceInfo = document.getElementById(`price-${service}`);
-                priceInfo.classList.add('active');
-                
-                selectedService = service;
-                selectedPrice = originalPrice;
-                
-                // Обновляем отображение цены с учетом скидки
-                updatePriceDisplay();
-            });
-        });
+        // Сохранение данных в localStorage
+        function saveData() {
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+            localStorage.setItem('adminPassword', currentAdminPassword);
+        }
         
-        // Обновление отображения цены
+        // Добавление новой записи
+        function addAppointment(data) {
+            const newAppointment = {
+                id: Date.now(),
+                ...data,
+                status: 'new',
+                createdAt: new Date().toISOString()
+            };
+            appointments.unshift(newAppointment);
+            saveData();
+            return newAppointment;
+        }
+        
+        // Обновление статуса записи
+        function updateAppointmentStatus(id, status) {
+            const index = appointments.findIndex(a => a.id == id);
+            if (index !== -1) {
+                appointments[index].status = status;
+                saveData();
+                return true;
+            }
+            return false;
+        }
+        
+        // Удаление записи
+        function deleteAppointment(id) {
+            appointments = appointments.filter(a => a.id != id);
+            saveData();
+        }
+        
+        // Получение записей с фильтром
+        function getFilteredAppointments() {
+            if (currentFilter === 'all') return appointments;
+            return appointments.filter(a => a.status === currentFilter);
+        }
+        
+        // Обновление статистики
+        function updateStats() {
+            const stats = {
+                total: appointments.length,
+                new: appointments.filter(a => a.status === 'new').length,
+                confirmed: appointments.filter(a => a.status === 'confirmed').length,
+                completed: appointments.filter(a => a.status === 'completed').length,
+                cancelled: appointments.filter(a => a.status === 'cancelled').length
+            };
+            
+            const statsContainer = document.getElementById('stats-container');
+            statsContainer.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${stats.total}</div>
+                    <div class="stat-label">Всего записей</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.new}</div>
+                    <div class="stat-label">Новые</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.confirmed}</div>
+                    <div class="stat-label">Подтвержденные</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${stats.completed}</div>
+                    <div class="stat-label">Завершенные</div>
+                </div>
+            `;
+        }
+        
+        // Отображение списка записей
+        function renderAppointments() {
+            const filtered = getFilteredAppointments();
+            const container = document.getElementById('appointments-list');
+            
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="appointment-card">Нет записей</div>';
+                return;
+            }
+            
+            container.innerHTML = filtered.map(app => `
+                <div class="appointment-card">
+                    <div class="appointment-header">
+                        Запись #${app.id} | ${new Date(app.createdAt).toLocaleDateString()}
+                    </div>
+                    <div class="appointment-details">
+                        <strong>${app.name}</strong> | ${app.phone}<br>
+                        Услуга: ${app.service}<br>
+                        Цена: ${app.price} руб.
+                        ${app.appointment_date ? `<br>Дата: ${app.appointment_date}` : ''}
+                        ${app.appointment_time ? ` ${app.appointment_time}` : ''}
+                        ${app.notes ? `<br>Примечания: ${app.notes}` : ''}
+                    </div>
+                    <div class="appointment-status status-${app.status}">
+                        ${getStatusText(app.status)}
+                    </div>
+                    <div class="action-buttons">
+                        ${getActionButtons(app)}
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        function getStatusText(status) {
+            const statuses = {
+                'new': 'Новая',
+                'confirmed': 'Подтверждена',
+                'completed': 'Завершена',
+                'cancelled': 'Отменена'
+            };
+            return statuses[status] || status;
+        }
+        
+        function getActionButtons(app) {
+            if (app.status === 'new') {
+                return `
+                    <button class="action-btn" onclick="confirmAppointment(${app.id})">Подтвердить</button>
+                    <button class="action-btn danger-btn" onclick="cancelAppointment(${app.id})">Отклонить</button>
+                `;
+            } else if (app.status === 'confirmed') {
+                return `
+                    <button class="action-btn" onclick="completeAppointment(${app.id})">Завершить</button>
+                    <button class="action-btn danger-btn" onclick="cancelAppointment(${app.id})">Отменить</button>
+                `;
+            } else {
+                return `
+                    <button class="action-btn danger-btn" onclick="deleteAppointmentFromList(${app.id})">Удалить</button>
+                `;
+            }
+        }
+        
+        // Действия с записями
+        window.confirmAppointment = function(id) {
+            if (updateAppointmentStatus(id, 'confirmed')) {
+                showStatus('Запись подтверждена', 'success');
+                renderAppointments();
+                updateStats();
+            }
+        };
+        
+        window.completeAppointment = function(id) {
+            if (updateAppointmentStatus(id, 'completed')) {
+                showStatus('Запись завершена', 'success');
+                renderAppointments();
+                updateStats();
+            }
+        };
+        
+        window.cancelAppointment = function(id) {
+            if (updateAppointmentStatus(id, 'cancelled')) {
+                showStatus('Запись отменена', 'success');
+                renderAppointments();
+                updateStats();
+            }
+        };
+        
+        window.deleteAppointmentFromList = function(id) {
+            if (confirm('Удалить запись?')) {
+                deleteAppointment(id);
+                showStatus('Запись удалена', 'success');
+                renderAppointments();
+                updateStats();
+            }
+        };
+        
+        function showStatus(message, type) {
+            const statusMessage = document.getElementById('status-message');
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${type}`;
+            statusMessage.style.display = 'block';
+            
+            setTimeout(() => {
+                statusMessage.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Админ-авторизация
+        function adminLogin() {
+            const passwordInput = document.getElementById('admin-password-input');
+            const password = passwordInput.value;
+            
+            if (password === currentAdminPassword) {
+                isAdminAuthenticated = true;
+                document.getElementById('admin-login-block').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+                updateStats();
+                renderAppointments();
+                showStatus('Вход выполнен успешно', 'success');
+            } else {
+                showStatus('Неверный пароль', 'error');
+                passwordInput.value = '';
+            }
+        }
+        
+        // Смена пароля
+        function changePassword() {
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            
+            if (!newPassword) {
+                showStatus('Введите новый пароль', 'error');
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                showStatus('Пароли не совпадают', 'error');
+                return;
+            }
+            
+            currentAdminPassword = newPassword;
+            saveData();
+            showStatus('Пароль успешно изменен', 'success');
+            
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+        }
+        
+        // Форма записи
+        function validatePhone(phone) {
+            const phoneRegex = /^[\+\d\s\-\(\)]{10,}$/;
+            return phoneRegex.test(phone);
+        }
+        
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+        
         function updatePriceDisplay() {
             if (selectedService && selectedPrice) {
                 const priceInfo = document.getElementById(`price-${selectedService}`);
                 const priceValueElement = priceInfo.querySelector('.price-value');
                 let finalPrice = selectedPrice;
                 
-                if (firstVisitCheckbox.checked) {
+                const firstVisit = document.getElementById('first-visit').checked;
+                if (firstVisit) {
                     finalPrice = Math.floor(selectedPrice * 0.85);
                     priceValueElement.innerHTML = `${finalPrice.toLocaleString()} ₽ <span style="font-size: 12px; color: #999;">(скидка 15%)</span>`;
                 } else {
@@ -367,118 +852,134 @@
             }
         }
         
-        // Обработка изменения чекбокса
-        firstVisitCheckbox.addEventListener('change', updatePriceDisplay);
-        
-        // Валидация телефона (простая)
-        function validatePhone(phone) {
-            const phoneRegex = /^[\+\d\s\-\(\)]{10,}$/;
-            return phoneRegex.test(phone);
-        }
-        
-        // Валидация имени
-        function validateName(name) {
-            return name.trim().length >= 2;
-        }
-        
-        // Отправка данных
-        async function submitAppointment() {
-            // Скрываем предыдущее сообщение
-            statusMessage.style.display = 'none';
-            statusMessage.className = 'status-message';
-            
-            // Проверка выбора услуги
+        function submitAppointment() {
             if (!selectedService) {
-                showStatus('Пожалуйста, выберите процедуру', 'error');
+                showStatus('Выберите процедуру', 'error');
                 return;
             }
             
-            // Проверка имени
-            const name = nameInput.value.trim();
+            const name = document.getElementById('name').value.trim();
             if (!validateName(name)) {
-                showStatus('Пожалуйста, введите корректное имя (минимум 2 символа)', 'error');
+                showStatus('Введите корректное имя', 'error');
                 return;
             }
             
-            // Проверка телефона
-            const phone = phoneInput.value.trim();
+            const phone = document.getElementById('phone').value.trim();
             if (!validatePhone(phone)) {
-                showStatus('Пожалуйста, введите корректный номер телефона', 'error');
+                showStatus('Введите корректный номер телефона', 'error');
                 return;
             }
             
-            // Расчет финальной цены
             let finalPrice = selectedPrice;
-            if (firstVisitCheckbox.checked) {
+            if (document.getElementById('first-visit').checked) {
                 finalPrice = Math.floor(selectedPrice * 0.85);
             }
             
-            // Подготовка данных
             const appointmentData = {
                 service: selectedService,
                 price: finalPrice,
                 name: name,
-                phone: phone
+                phone: phone,
+                appointment_date: document.getElementById('appointment_date').value || null,
+                appointment_time: document.getElementById('appointment_time').value || null,
+                notes: document.getElementById('notes').value.trim() || ""
             };
             
-            // Отправка данных в Telegram
+            // Сохраняем в localStorage
+            addAppointment(appointmentData);
+            showStatus('Заявка успешно отправлена!', 'success');
+            
+            // Очищаем форму
+            document.getElementById('name').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('appointment_date').value = '';
+            document.getElementById('appointment_time').value = '';
+            document.getElementById('notes').value = '';
+            document.getElementById('first-visit').checked = false;
+            
+            // Сбрасываем выбор услуги
+            selectedService = null;
+            selectedPrice = null;
+            document.querySelectorAll('.price-info').forEach(info => {
+                info.classList.remove('active');
+            });
+            
+            // Если есть Telegram WebApp, отправляем данные
             if (window.Telegram && window.Telegram.WebApp) {
                 try {
                     window.Telegram.WebApp.sendData(JSON.stringify(appointmentData));
-                    showStatus('Заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.', 'success');
-                    
-                    // Сброс формы
-                    setTimeout(() => {
-                        window.Telegram.WebApp.close();
-                    }, 2000);
                 } catch (error) {
-                    showStatus('Ошибка при отправке. Пожалуйста, попробуйте позже.', 'error');
                     console.error('Error sending data:', error);
                 }
-            } else {
-                // Для тестирования вне Telegram
-                console.log('Appointment data:', appointmentData);
-                showStatus('Тестовый режим: данные готовы к отправке', 'success');
             }
         }
         
-        // Показ статуса
-        function showStatus(message, type) {
-            statusMessage.textContent = message;
-            statusMessage.className = `status-message ${type}`;
-            statusMessage.style.display = 'block';
+        // Инициализация
+        function init() {
+            loadData();
             
-            // Автоматическое скрытие через 5 секунд
-            setTimeout(() => {
-                statusMessage.style.display = 'none';
-            }, 5000);
-        }
-        
-        // Обработка отправки
-        submitBtn.addEventListener('click', submitAppointment);
-        
-        // Инициализация Telegram WebApp
-        if (window.Telegram && window.Telegram.WebApp) {
-            window.Telegram.WebApp.ready();
-            window.Telegram.WebApp.expand();
+            // Навигация по вкладкам
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabName = tab.getAttribute('data-tab');
+                    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    document.getElementById(`${tabName}-tab`).classList.add('active');
+                    
+                    if (tabName === 'admin' && isAdminAuthenticated) {
+                        updateStats();
+                        renderAppointments();
+                    }
+                });
+            });
             
-            // Настройка темы
-            window.Telegram.WebApp.setHeaderColor('#FFFFFF');
-            window.Telegram.WebApp.setBackgroundColor('#FFFFFF');
+            // Кнопки услуг
+            document.querySelectorAll('.service-button').forEach(button => {
+                button.addEventListener('click', () => {
+                    selectedService = button.getAttribute('data-service');
+                    selectedPrice = parseInt(button.getAttribute('data-price'));
+                    
+                    document.querySelectorAll('.price-info').forEach(info => {
+                        info.classList.remove('active');
+                    });
+                    
+                    const priceInfo = document.getElementById(`price-${selectedService}`);
+                    priceInfo.classList.add('active');
+                    updatePriceDisplay();
+                });
+            });
+            
+            document.getElementById('first-visit').addEventListener('change', updatePriceDisplay);
+            document.getElementById('submit-btn').addEventListener('click', submitAppointment);
+            document.getElementById('admin-login-btn').addEventListener('click', adminLogin);
+            document.getElementById('change-password-btn').addEventListener('click', changePassword);
+            
+            // Фильтры
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-filter');
+                    renderAppointments();
+                });
+            });
+            
+            // Устанавливаем минимальную дату
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('appointment_date').min = today;
+            
+            // Telegram WebApp
+            if (window.Telegram && window.Telegram.WebApp) {
+                window.Telegram.WebApp.ready();
+                window.Telegram.WebApp.expand();
+                window.Telegram.WebApp.setHeaderColor('#FFFFFF');
+                window.Telegram.WebApp.setBackgroundColor('#FFFFFF');
+            }
         }
         
-        // Добавление обработки Enter в полях ввода
-        nameInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                phoneInput.focus();
-            }
-        });
-        
-        phoneInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') {
-                submitAppointment();
-            }
-        });
+        // Запуск
+        init();
     </script>
 </body>
 </html>
